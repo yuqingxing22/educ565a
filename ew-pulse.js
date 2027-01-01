@@ -1,9 +1,13 @@
 ;(()=>{
   const id=document.currentScript?.dataset.site
-  if(!id||navigator.webdriver||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
+  if(!id||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return
   function send(event){
     fetch('https://everydayworks.app/ew-pulse',{method:'POST',mode:'cors',credentials:'omit',
       referrerPolicy:'no-referrer',keepalive:true,body:id+':'+event}).catch(()=>{})
+  }
+  if(navigator.webdriver){
+    if(!['studio','rrrip','cup','support','meet'].includes(id))send('auto')
+    return
   }
   send('view')
   let reported=false
